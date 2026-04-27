@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serena Studio | Wellness Club</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #380702;
+      --secondary: #703230;
+      --accent-gold: #98824C;
+      --accent-sand: #BBA47B;
+      --off-white: #FAF9F6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--off-white);
+      color: var(--primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+    }
+
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.04;
+      background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+    }
+
+    .btn-luxury {
+      border: 1px solid var(--primary);
+      padding: 1rem 2.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      transition: all 0.4s ease;
+      display: inline-block;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .btn-luxury:hover {
+      background-color: var(--primary);
+      color: var(--off-white);
+    }
+
+    .hacienda-border {
+      border: 0.5px solid rgba(56, 7, 2, 0.1);
+    }
+
+    .menu-item {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(56, 7, 2, 0.1);
+    }
+
+    .menu-item:hover {
+      padding-left: 1rem;
+      color: var(--secondary);
+      border-bottom-color: var(--accent-gold);
+    }
+
+    .gallery-img {
+      filter: sepia(15%) contrast(105%) brightness(95%);
+      transition: all 0.7s ease;
+    }
+
+    .time-slot {
+      font-size: 0.65rem;
+      padding: 0.5rem;
+      border: 0.5px solid rgba(56, 7, 2, 0.05);
+      transition: all 0.2s;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .time-slot:hover {
+      background: var(--accent-sand);
+      color: white;
+    }
+
+    .time-slot.full {
+      background: rgba(56, 7, 2, 0.05);
+      color: rgba(56, 7, 2, 0.2);
+      cursor: not-allowed;
+    }
+
+    .drink-image-container {
+      width: 100%;
+      height: 450px;
+      overflow: hidden;
+      position: relative;
+      background: #eee;
+    }
+
+    .drink-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease, transform 1s ease;
+    }
+
+    .ai-chat-bubble {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 100;
+    }
+
+    .chat-window {
+      width: 350px;
+      height: 450px;
+      background: white;
+      border: 1px solid var(--primary);
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .nav-status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #4ade80;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: var(--accent-gold); }
+  </style>
+</head>
+<body>
+  <div class="film-grain"></div>
+
+  <!-- Nav -->
+  <nav class="fixed w-full z-40 bg-[#FAF9F6]/95 backdrop-blur-md px-6 md:px-12 py-6 flex justify-between items-center border-b border-[#380702]/5">
+    <div class="text-[10px] tracking-[0.4em] uppercase font-medium hidden md:block">Cuautitlán Izcalli</div>
+    <a href="#" class="serif text-3xl font-semibold tracking-tighter italic">Serena</a>
+
+    <div class="flex items-center gap-8">
+      <div class="hidden lg:flex flex-col items-end">
+        <div class="flex items-center text-[8px] uppercase tracking-[0.3em] text-[#380702]/60">
+          <span class="nav-status-dot"></span>
+          Atmósfera: Serena
+        </div>
+        <div class="text-[8px] uppercase tracking-[0.3em] text-[#380702]/40 mt-1">
+          Capacidad: 42%
+        </div>
+      </div>
+      <div class="h-8 w-[1px] bg-[#380702]/10 hidden lg:block"></div>
+      <a href="#booking" class="text-[9px] uppercase tracking-[0.3em] font-semibold border-b border-[#380702] hover:text-[#703230] transition-colors">
+        Membresía
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen pt-40 pb-20 px-6 flex flex-col items-center text-center justify-center">
+    <span class="text-[10px] uppercase tracking-[0.6em] mb-8 text-[#98824C] font-semibold">Editorial Volume II</span>
+    <h1 class="hero-title mb-10">Wellness is the new <br><span class="italic">CHIC</span></h1>
+    <p class="max-w-lg text-xs leading-relaxed mb-16 font-light opacity-60 uppercase tracking-[0.3em]">
+      La fusión perfecta entre Pilates Reformer, Yoga y Nutrición consciente en un entorno privado.
+    </p>
+    <div class="relative w-full max-w-6xl h-[70vh] overflow-hidden mb-12">
+      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=2000"
+        class="w-full h-full object-cover gallery-img" alt="Serena Studio Atmosphere">
+      <div class="absolute inset-0 bg-[#380702]/5"></div>
+    </div>
+    <a href="#booking" class="btn-luxury">Reserva tu Mat</a>
+  </section>
+
+  <!-- Filosofía -->
+  <section class="py-32 px-6 bg-white overflow-hidden">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-24 items-center">
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=1000"
+          alt="Grupo de hombres y mujeres haciendo pilates en Serena Studio" class="w-full grayscale opacity-90 z-10 relative object-cover h-[500px]">
+        <div class="absolute -top-10 -left-10 w-40 h-40 border border-[#98824C]/20 hidden md:block"></div>
+      </div>
+      <div class="space-y-10">
+        <h2 class="text-6xl serif italic leading-tight">La Privacidad es el verdadero Lujo.</h2>
+        <p class="text-lg serif italic text-[#703230]">"En Serena, cada sesión es un diálogo personal. Huimos de lo masivo para centrarnos en lo excepcional."</p>
+        <div class="h-[1px] w-20 bg-[#98824C]"></div>
+        <p class="text-sm leading-relaxed opacity-70 font-light tracking-wide">
+          Nos ubicamos en Cuautitlán Izcalli. Nuestro estudio ha sido diseñado bajo principios arquitectónicos de hacienda moderna: materiales honestos, luz natural y una acústica que invita a la introspección. Aquí, el ruido exterior desaparece.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serena Bar -->
+  <section id="bar" class="py-32 bg-[#380702] text-[#FAF9F6]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-20 items-center">
+        <div class="space-y-12">
+          <div>
+            <h2 class="text-7xl serif italic mb-4">Serena Bar</h2>
+            <p class="text-[10px] uppercase tracking-[0.4em] text-[#BBA47B]">Nutrición post-workout & elíxires botánicos</p>
+          </div>
+
+          <div class="space-y-4" id="menu-items">
+            <div class="menu-item py-6 flex justify-between items-center group" onmouseenter="updateDrink('smoothie')">
+              <div>
+                <span class="text-xs text-[#BBA47B] block mb-2 font-mono">01</span>
+                <span class="text-3xl serif italic">Golden Glow Smoothie</span>
+              </div>
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs tracking-widest">Aesthetic Yellow</span>
+            </div>
+            <div class="menu-item py-6 flex justify-between items-center group" onmouseenter="updateDrink('greens')">
+              <div>
+                <span class="text-xs text-[#BBA47B] block mb-2 font-mono">02</span>
+                <span class="text-3xl serif italic">Verde Serena Smoothie</span>
+              </div>
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs tracking-widest">Jugo Verde Puro</span>
+            </div>
+            <div class="menu-item py-6 flex justify-between items-center group" onmouseenter="updateDrink('matcha')">
+              <div>
+                <span class="text-xs text-[#BBA47B] block mb-2 font-mono">03</span>
+                <span class="text-3xl serif italic">Ceremonial Matcha</span>
+              </div>
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs tracking-widest">Taza Blanca Minimal</span>
+            </div>
+            <div class="menu-item py-6 flex justify-between items-center group" onmouseenter="updateDrink('rose')">
+              <div>
+                <span class="text-xs text-[#BBA47B] block mb-2 font-mono">04</span>
+                <span class="text-3xl serif italic">Hacienda Refresher</span>
+              </div>
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs tracking-widest">Pétalos de Rosa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="drink-image-container hacienda-border border-white/10">
+            <img id="drink-img" src="https://images.unsplash.com/photo-1626078436897-695655ee1b3c?auto=format&fit=crop&q=80&w=1000" alt="Smoothie amarillo claro estético">
+          </div>
+          <div class="mt-8 p-8 border border-white/5 bg-white/[0.02]">
+            <h4 id="drink-name" class="text-2xl serif mb-4 italic text-[#BBA47B]">Golden Glow</h4>
+            <p id="drink-description" class="text-xs font-light leading-relaxed opacity-60 tracking-wider">
+              Nuestra receta insignia con leche de tigre, colágeno hidrolizado, mango maduro y un toque de cúrcuma orgánica. Presentado en un tono amarillo pastel suave que ilumina tu ritual de recuperación.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agenda / Booking -->
+  <section id="booking" class="py-32 px-6 bg-[#FAF9F6]">
+    <div class="max-w-7xl mx-auto border border-[#380702]/5 p-8 md:p-16 bg-white shadow-sm">
+      <div class="flex flex-col md:flex-row justify-between items-start mb-16 gap-8">
+        <div class="max-w-md">
+          <h2 class="text-5xl serif italic mb-6">Agenda tu Ritual</h2>
+          <p class="text-xs uppercase tracking-widest leading-loose opacity-60">Sesiones exclusivas de 8:00 AM a 8:00 PM.</p>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#BBA47B]"></div><span class="text-[9px] uppercase tracking-widest">Disponible</span></div>
+          <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#380702]/20"></div><span class="text-[9px] uppercase tracking-widest">Lleno</span></div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[900px]">
+          <thead>
+            <tr class="border-b border-[#380702]/10">
+              <th class="py-6 px-4 serif text-xl italic font-normal w-32">Hora</th>
+              <th class="py-6 px-4 text-[10px] uppercase tracking-widest font-light">Lunes</th>
+              <th class="py-6 px-4 text-[10px] uppercase tracking-widest font-light">Martes</th>
+              <th class="py-6 px-4 text-[10px] uppercase tracking-widest font-light">Miércoles</th>
+              <th class="py-6 px-4 text-[10px] uppercase tracking-widest font-light">Jueves</th>
+              <th class="py-6 px-4 text-[10px] uppercase tracking-widest font-light">Viernes</th>
+              <th class="py-6 px-4 text-[10px] uppercase tracking-widest font-light">Sábado</th>
+            </tr>
+          </thead>
+          <tbody id="agenda-body" class="text-[#380702]/60"></tbody>
+        </table>
+      </div>
+
+      <div class="mt-16 flex justify-center">
+        <button class="btn-luxury">Confirmar Reservación</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Wellness Assistant Bubble -->
+  <div class="ai-chat-bubble">
+    <button onclick="toggleChat()" class="w-16 h-16 rounded-full bg-[#380702] text-[#BBA47B] flex items-center justify-center shadow-2xl hover:scale-110 transition-all">
+      <span class="text-xl">✨</span>
+    </button>
+    <div id="chat-window" class="chat-window absolute bottom-20 right-0 p-6">
+      <div class="flex justify-between items-center mb-4 border-b border-[#380702]/10 pb-2">
+        <span class="serif italic text-lg">Wellness Guide ✨</span>
+        <button onclick="toggleChat()" class="text-xs opacity-50">Cerrar</button>
+      </div>
+      <div id="chat-content" class="flex-grow overflow-y-auto mb-4 text-xs space-y-4 font-light">
+        <p class="p-2 bg-[#FAF9F6] border-l-2 border-[#98824C]">Hola, soy tu guía de Serena Studio. ¿Cómo puedo ayudarte hoy?</p>
+      </div>
+      <div class="flex gap-2">
+        <input id="chat-input" type="text" placeholder="Pregúntame algo..." class="flex-grow border border-[#380702]/10 p-2 text-xs outline-none">
+        <button onclick="sendChatMessage()" class="bg-[#380702] text-white px-3 py-1 text-[10px]">ENVIAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-[#380702]/10 pt-32 pb-12 px-6">
+    <div class="max-w-7xl mx-auto text-center md:text-left">
+      <div class="grid md:grid-cols-4 gap-12 mb-20">
+        <div class="col-span-2">
+          <h3 class="serif text-5xl italic mb-8">Serena</h3>
+          <p class="max-w-xs mx-auto md:mx-0 text-xs uppercase tracking-[0.3em] leading-relaxed opacity-50">
+            Wellness Club en Cuautitlán Izcalli enfocado en el diseño y la conciencia personal.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[0.4em] mb-6 font-bold">Explora</h4>
+          <ul class="space-y-4 text-xs font-light tracking-widest opacity-70">
+            <li>Studio</li>
+            <li>Bar</li>
+            <li>Agenda</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[0.4em] mb-6 font-bold">Social</h4>
+          <ul class="space-y-4 text-xs font-light tracking-widest opacity-70">
+            <li>Instagram</li>
+            <li>Pinterest</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-12 border-t border-[#380702]/5 flex flex-col md:flex-row justify-between items-center gap-6">
+        <span class="text-[9px] uppercase tracking-[0.5em] opacity-40">© 2024 Serena Studio</span>
+        <span class="text-[9px] uppercase tracking-[0.5em] opacity-40">Cuautitlán Izcalli, Edo. Méx.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const apiKey = "";
+
+    const drinks = {
+      smoothie: {
+        name: "Golden Glow",
+        desc: "Un smoothie amarillo claro estético y minimalista. Mezclamos mango maduro, cúrcuma de grado orgánico y colágeno para una piel radiante tras tu práctica de Pilates.",
+        img: "https://images.unsplash.com/photo-1626078436897-695655ee1b3c?auto=format&fit=crop&q=80&w=1000"
+      },
+      greens: {
+        name: "Verde Serena",
+        desc: "La máxima expresión de frescura: jugo verde puro y vibrante prensado en frío. Un elíxir de clorofila, manzana verde crujiente y espinaca baby para oxigenar tu cuerpo.",
+        img: "https://images.unsplash.com/photo-1623065422902-30a2ad449148?auto=format&fit=crop&q=80&w=1000"
+      },
+      matcha: {
+        name: "Ceremonial Matcha",
+        desc: "Matcha orgánico de plantaciones mexicanas, servido en una taza de cerámica blanca artesanal. Un ritual de enfoque sostenido sin las caídas del café convencional.",
+        img: "https://images.unsplash.com/photo-1544787210-282aa37119f2?auto=format&fit=crop&q=80&w=1000"
+      },
+      rose: {
+        name: "Hacienda Refresher",
+        desc: "Elegante infusión de pétalos de rosa fresca macerados con agua de coco joven. Una bebida sutil, hidratante y visualmente poética, inspirada en nuestra herencia.",
+        img: "https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&q=80&w=1000"
+      }
+    };
+
+    function updateDrink(key) {
+      const drink = drinks[key];
+      const imgEl = document.getElementById('drink-img');
+      imgEl.style.opacity = '0.5';
+      setTimeout(() => {
+        imgEl.src = drink.img;
+        document.getElementById('drink-name').innerText = drink.name;
+        document.getElementById('drink-description').innerText = drink.desc;
+        imgEl.style.opacity = '1';
+      }, 300);
+    }
+
+    const classSchedule = {
+      '08:00 AM': ['Pilates Reformer', 'Pilates Reformer', 'Pilates Reformer', 'Pilates Reformer', 'Pilates Reformer', 'Yoga Flow'],
+      '09:30 AM': ['Yoga Flow', 'Yoga Flow', 'Yoga Flow', 'Yoga Flow', 'Yoga Flow', 'Barre Sculpt'],
+      '11:00 AM': ['Barre Sculpt', 'Barre Sculpt', 'Barre Sculpt', 'Barre Sculpt', 'Barre Sculpt', 'Pilates Reformer'],
+      '12:30 PM': ['-', '-', '-', '-', '-', 'Ritual Grupal'],
+      '02:00 PM': ['Pausa Detox', 'Pausa Detox', 'Pausa Detox', 'Pausa Detox', 'Pausa Detox', '-'],
+      '04:00 PM': ['Pilates Reformer', 'Yoga Flow', 'Pilates Reformer', 'Yoga Flow', 'Pilates Reformer', '-'],
+      '05:30 PM': ['Barre Sculpt', 'Pilates Reformer', 'Barre Sculpt', 'Pilates Reformer', 'Barre Sculpt', '-'],
+      '07:00 PM': ['Yoga Zen', 'Yoga Zen', 'Yoga Zen', 'Yoga Zen', 'Yoga Zen', '-'],
+      '08:00 PM': ['- Cierre -', '- Cierre -', '- Cierre -', '- Cierre -', '- Cierre -', '- Cierre -']
+    };
+
+    const agendaBody = document.getElementById('agenda-body');
+    Object.keys(classSchedule).forEach(hour => {
+      let row = `<tr class="border-b border-[#380702]/5"><td class="py-6 px-4 font-mono text-[10px] tracking-widest">${hour}</td>`;
+
+      classSchedule[hour].forEach(className => {
+        const isBlocked = className.includes('-') || className.includes('Pausa');
+        const isFull = !isBlocked && Math.random() > 0.88;
+        const statusClass = (isFull || isBlocked) ? 'full' : '';
+        const actionText = (isFull || isBlocked) ? (className === '-' ? '' : 'Lleno') : 'Reservar';
+
+        row += `<td class="py-4 px-2"><div class="time-slot ${statusClass} flex flex-col items-center justify-center min-h-[65px]"><span class="block mb-1 opacity-80 text-center">${className}</span>${!statusClass && className !== '-' ? `<span class="text-[7px] uppercase font-bold tracking-tighter text-[#BBA47B]">${actionText}</span>` : ''}</div></td>`;
+      });
+
+      row += `</tr>`;
+      agendaBody.innerHTML += row;
+    });
+
+    async function callGemini(prompt, systemPrompt = '') {
+      if (!apiKey) {
+        return 'Puedo ayudarte con Pilates, Yoga, Barre, horarios y bebidas. Dime qué necesitas y te respondo al instante.';
+      }
+
+      let retries = 0;
+      const maxRetries = 5;
+      while (retries < maxRetries) {
+        try {
+          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] }
+            })
+          });
+          const data = await response.json();
+          return data.candidates?.[0]?.content?.parts?.[0]?.text || 'No pude generar una respuesta en este momento.';
+        } catch (e) {
+          retries++;
+          await new Promise(r => setTimeout(r, Math.pow(2, retries) * 1000));
+        }
+      }
+      return 'Lo siento, inténtalo de nuevo.';
+    }
+
+    function toggleChat() {
+      const chat = document.getElementById('chat-window');
+      chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chat-input');
+      const content = document.getElementById('chat-content');
+      const message = input.value.trim();
+      if (!message) return;
+
+      content.innerHTML += `<p class="text-right opacity-60">Tú: ${message}</p>`;
+      input.value = '';
+
+      const systemPrompt = 'Eres el asistente de Serena Studio. Ofrecemos Pilates, Yoga y Barre. Estética Hacienda moderna. Breve y elegante.';
+      const response = await callGemini(message, systemPrompt);
+      content.innerHTML += `<p class="p-2 bg-[#FAF9F6] border-l-2 border-[#98824C]">✨ ${response}</p>`;
+      content.scrollTop = content.scrollHeight;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100');
+          entry.target.classList.remove('translate-y-10');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section').forEach(s => {
+      s.classList.add('transition-all', 'duration-1000', 'translate-y-10', 'opacity-0');
+      observer.observe(s);
+    });
+  </script>
+</body>
+</html>
